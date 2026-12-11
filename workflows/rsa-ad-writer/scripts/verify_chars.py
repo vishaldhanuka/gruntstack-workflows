@@ -38,20 +38,41 @@ for stream in (sys.stdout, sys.stderr):
     except (AttributeError, ValueError):
         pass
 
-# Text after the copy: "(24)", "— Feature", "- Feature", "| Feature".
-TRAILER = re.compile(r"\s+(?:\(\d+\)|[—–|]|-\s).*$")
+# How a line is read. The copy is everything before the optional "(24)" count. Without a count,
+# a trailing " - Category" is only split off when it names one of SKILL.md's categories, so a
+# headline that itself contains " - " is measured whole instead of being cut short.
+PIN = re.compile(r"\s*\[\s*pin\s*:?\s*(\d)\s*\]", re.I)
+COUNT = re.compile(r"^(.*?)\s+\(\d+\)(.*)$")
+CATEGORIES = (
+    "pain point|benefit|outcome|benefit / outcome|benefit/outcome|proof|credibility|proof / credibility|"
+    "proof/credibility|feature|offer|urgency|offer / urgency|offer/urgency|cta|call to action|brand|keyword"
+)
+CATEGORY_TAIL = re.compile(r"^(.*?)\s+[—–|-]\s*(" + CATEGORIES + r")\s*$", re.I)
 
 
-def clean(raw: str) -> str:
-    return TRAILER.sub("", raw).strip()
+def split_line(rest: str):
+    """Return (copy, category, pin) for the text after "H1:" or "D1:"."""
+    pin = None
+    m = PIN.search(rest)
+    if m:
+        pin = int(m.group(1))
+        rest = PIN.sub("", rest)
+    rest = rest.strip()
+    m = COUNT.match(rest)
+    if m:
+        return m.group(1).strip(), re.sub(r"^\s*[—–|-]\s*", "", m.group(2)).strip(), pin
+    m = CATEGORY_TAIL.match(rest)
+    if m:
+        return m.group(1).strip(), m.group(2).strip(), pin
+    return rest, "", pin
 
 
 def extract_assets(text: str):
     headlines, descriptions = {}, {}
     for m in re.finditer(r"^\s*H(\d+):\s*(.+)$", text, re.M):
-        headlines[int(m.group(1))] = clean(m.group(2))
+        headlines[int(m.group(1))] = split_line(m.group(2))[0]
     for m in re.finditer(r"^\s*D(\d+):\s*(.+)$", text, re.M):
-        descriptions[int(m.group(1))] = clean(m.group(2))
+        descriptions[int(m.group(1))] = split_line(m.group(2))[0]
     return headlines, descriptions
 
 

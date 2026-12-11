@@ -24,7 +24,9 @@ Reading comments costs 1 unit per 100 comments, against 10,000 free units a day.
 
 ## Use it
 
-**Claude Code:** copy this folder to `.claude/skills/youtube-comment-miner/` in your project (or `~/.claude/skills/` to use it everywhere). Then ask: "Mine the comments on @competitor's last 10 videos for ad angles."
+[Download youtube-comment-miner.zip](https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/youtube-comment-miner.zip). It holds this whole folder.
+
+**Claude Code:** unzip it into `.claude/skills/` in your project (or `~/.claude/skills/` to use it everywhere). Then ask: "Mine the comments on @competitor's last 10 videos for ad angles."
 
 **Other AI agents:** give the agent `SKILL.md` as its instructions and let it run the two scripts.
 

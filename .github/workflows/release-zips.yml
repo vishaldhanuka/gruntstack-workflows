@@ -1,0 +1,49 @@
+# Builds one zip per workflow folder and attaches them to the "workflows" release, so every
+# workflow has a stable one-click download:
+#   https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/<folder>.zip
+# gruntstack.com links to those URLs. Each zip holds the folder itself (rsa-ad-writer/SKILL.md ...),
+# which is the shape Claude.ai's "Upload a skill" expects.
+name: Release workflow zips
+
+on:
+  push:
+    branches: [main]
+    paths: ['workflows/**', '.github/workflows/release-zips.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-zips
+  cancel-in-progress: false
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip each workflow folder
+        run: |
+          mkdir -p dist
+          cd workflows
+          for dir in */; do
+            name="${dir%/}"
+            [ -f "$name/SKILL.md" ] || continue
+            zip -qr "../dist/$name.zip" "$name" -x '*/__pycache__/*' '*.pyc' '*/.DS_Store'
+            echo "Built $name.zip"
+          done
+          ls -l ../dist
+
+      - name: Publish to the "workflows" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f workflows
+          git push -f origin refs/tags/workflows
+          if ! gh release view workflows >/dev/null 2>&1; then
+            gh release create workflows --title "Workflow downloads" --latest \
+              --notes "One zip per workflow, rebuilt from main on every change. Upload a zip to Claude.ai as a skill, or unzip it into .claude/skills/ for Claude Code."
+          fi
+          gh release upload workflows dist/*.zip --clobber

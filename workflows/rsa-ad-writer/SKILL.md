@@ -73,7 +73,7 @@ To recommend a pin, add `[pin: 1]`, `[pin: 2]` or `[pin: 3]` at the end of the l
 
 **Before finalising, save the headlines and descriptions to `output.txt` and run the check script:**
 ```bash
-python scripts/verify_chars.py output.txt --keyword "your main keyword"
+python ${CLAUDE_SKILL_DIR}/scripts/verify_chars.py output.txt --keyword "your main keyword"
 ```
 It checks character limits, that there are exactly 15 headlines and 4 descriptions, that the keyword is in at least 2 headlines, and flags near-duplicates. If it fails, fix the copy and run it again. Do not tell the user the copy is verified unless the script passed. Rewrite near-duplicates unless both are deliberate keyword headlines.
 
@@ -113,7 +113,7 @@ Present the copy cleanly: headlines H1–H15, descriptions D1–D4, then the thr
 **File output:**
 Don't build the spreadsheet by hand. Once `verify_chars.py` passes, run:
 ```bash
-python scripts/build_sheet.py output.txt --out <ad-group-name> \
+python ${CLAUDE_SKILL_DIR}/scripts/build_sheet.py output.txt --out <ad-group-name> \
   --campaign "<campaign>" --ad-group "<ad group>" --final-url <landing page URL>
 ```
 This writes:
@@ -133,7 +133,7 @@ The most common mistakes:
 - Punctuation and spaces both count
 - A headline at 31 chars gets rejected by Google Ads immediately
 
-The script is at `scripts/verify_chars.py`. Run it, fix what it flags, then show the user.
+The script is at `${CLAUDE_SKILL_DIR}/scripts/verify_chars.py` (if that variable isn't set, use the `scripts/` folder next to this file). Run it, fix what it flags, then show the user.
 
 ---
 

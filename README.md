@@ -12,13 +12,15 @@ The AI makes the judgment calls. The scripts do anything that has to be exact.
 
 ## Workflows
 
-| Workflow | What it does | Status |
+| Workflow | What it does | Download |
 |---|---|---|
-| [Responsive search ad writer](workflows/rsa-ad-writer/) | Writes 15 headlines and 4 descriptions per ad group from your landing page, checks them, and builds a Google Ads Editor file. | Free |
-| [YouTube comment miner](workflows/youtube-comment-miner/) | Pulls the comments from your or a competitor's YouTube videos, ranks what people ask for and object to, and turns it into ad angles, FAQs or video topics. | Free |
-| [YouTube outlier finder](workflows/youtube-outlier-finder/) | Finds videos that beat their channel's usual views, names the pattern behind them, and writes titles or ad hooks from it. | Free |
+| [Responsive search ad writer](workflows/rsa-ad-writer/) | Writes 15 headlines and 4 descriptions per ad group from your landing page, checks them, and builds a Google Ads Editor file. | [rsa-ad-writer.zip](https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/rsa-ad-writer.zip) |
+| [YouTube comment miner](workflows/youtube-comment-miner/) | Pulls the comments from your or a competitor's YouTube videos, ranks what people ask for and object to, and turns it into ad angles, FAQs or video topics. | [youtube-comment-miner.zip](https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/youtube-comment-miner.zip) |
+| [YouTube outlier finder](workflows/youtube-outlier-finder/) | Finds videos that beat their channel's usual views, names the pattern behind them, and writes titles or ad hooks from it. | [youtube-outlier-finder.zip](https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/youtube-outlier-finder.zip) |
 
-More are on the way: https://gruntstack.com/workflows/
+Each zip holds one workflow folder. Upload it to Claude.ai as a skill (Customize → Skills → + → Create skill → Upload a skill) or unzip it into `.claude/skills/` for Claude Code. The zips are rebuilt from `main` on every change.
+
+More are on the way: https://gruntstack.com/workflows/. Free browser tools: https://gruntstack.com/tools/
 
 ## Found a problem?
 
@@ -26,6 +28,6 @@ Open an issue. Tell me which workflow, what you ran and what happened. I read ev
 
 ## Want one set up for you?
 
-I set these up for other businesses, on their accounts and with their data. Email vishal@gruntstack.com.
+I set these up for other businesses, on their accounts and with their data: https://gruntstack.com/work-with-me/ or email vishal@gruntstack.com.
 
 Built by [Vishal Vaibhav Dhanuka](https://vizoomer.com). MIT licensed.

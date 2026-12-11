@@ -32,7 +32,9 @@ A search page costs 100 of your 10,000 free daily units; checking a channel cost
 
 ## Use it
 
-**Claude Code:** copy this folder to `.claude/skills/youtube-outlier-finder/` in your project (or `~/.claude/skills/` to use it everywhere). Then ask: "Find outlier videos about Google Ads for local businesses from the last 90 days and give me hooks for a YouTube ad."
+[Download youtube-outlier-finder.zip](https://github.com/vishaldhanuka/gruntstack-workflows/releases/latest/download/youtube-outlier-finder.zip). It holds this whole folder.
+
+**Claude Code:** unzip it into `.claude/skills/` in your project (or `~/.claude/skills/` to use it everywhere). Then ask: "Find outlier videos about Google Ads for local businesses from the last 90 days and give me hooks for a YouTube ad."
 
 **Other AI agents:** give the agent `SKILL.md` as its instructions and let it run the two scripts.
 
